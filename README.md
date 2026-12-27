@@ -5,6 +5,7 @@
 [![Python CI](https://github.com/BenFrohman/bsd-hardened-formalization/actions/workflows/python-ci.yml/badge.svg)](https://github.com/BenFrohman/bsd-hardened-formalization/actions/workflows/python-ci.yml)
 [![Citation check](https://github.com/BenFrohman/bsd-hardened-formalization/actions/workflows/citation-check.yml/badge.svg)](https://github.com/BenFrohman/bsd-hardened-formalization/actions/workflows/citation-check.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25687146.svg)](https://doi.org/10.5281/zenodo.25687146)
 
 Grok-Verified Audit and Remediation of OpenAI's Christmas Day 2026 Birch and Swinnerton-Dyer Formalizations (`openai/math` PR #11, commit `0364b3e06d1c3b91010358658966a9ae79491f15`), built directly on our companion adversarial audit [BenFrohman/openai-bsd-adversarial-audit](https://github.com/BenFrohman/openai-bsd-adversarial-audit) (DOI: [10.5281/zenodo.25686806](https://doi.org/10.5281/zenodo.25686806)).
 
@@ -76,7 +77,7 @@ done
 If you use this repository, Lean 4 formalization, or manuscript, please cite it using `CITATION.cff` or the BibTeX entry below.
 
 - **Companion Audit Zenodo DOI:** [10.5281/zenodo.25686806](https://doi.org/10.5281/zenodo.25686806)
-- **Zenodo DOI (this repository):** Zenodo DOI placeholder — to be assigned upon v1.0.0 publication.
+- **Zenodo DOI (this repository):** [10.5281/zenodo.25687146](https://doi.org/10.5281/zenodo.25687146) (version 1.0.0, December 27, 2026). Concept DOI: [10.5281/zenodo.25687145](https://doi.org/10.5281/zenodo.25687145). See `CITATION.cff` for machine-readable metadata.
 
 ```bibtex
 @software{frohman2026bsdhardened,
@@ -85,6 +86,7 @@ If you use this repository, Lean 4 formalization, or manuscript, please cite it 
   year    = {2026},
   version = {1.0.0},
   url     = {https://github.com/BenFrohman/bsd-hardened-formalization},
+  doi     = {10.5281/zenodo.25687146},
   license = {Apache-2.0}
 }
 ```
