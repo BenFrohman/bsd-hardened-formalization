@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Hardened Lean 4 Formalization of the Birch and Swinnerton-Dyer Statement\\
+\large Grok-Verified Audit and Remediation of OpenAI's Christmas Day 2026 Release}
+\author{Benjamin Stanley Frohman\\
+\small ORCID: \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}\\
+\small Repository: \url{https://github.com/BenFrohman/bsd-hardened-formalization}}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a hardened Lean 4 formalization of the Birch and Swinnerton-Dyer (BSD) conjecture statement together with an unconditional rank-0 algebraic reduction spine and concrete model verification. Building directly on our prior adversarial audit \cite{frohman2026audit} of OpenAI's Christmas Day 2026 Lean 4 BSD release (\texttt{openai/math} PR \#11, commit \texttt{0364b3e06d1c3b91010358658966a9ae79491f15}) \cite{openai2026bsd}, we close both formalization loopholes proven by explicit counterexample in \cite{frohman2026audit}: (i) we replace the local-only continuation predicate \texttt{NumberFieldBSD.IsHasseWeilLFunction} with a global entire continuation predicate carrying completed functional-equation compatibility, and prove in Lean 4 that the piecewise counterexample from \cite{frohman2026audit} is strictly rejected; (ii) we replace the unconstrained \texttt{MeromorphicAt} predicate in \texttt{FCStrongBSD.HasMeromorphicContinuation} with removable-singularity normalization, prove in Lean 4 that the single-point perturbation counterexample is strictly rejected, and elevate Mordell--Weil finite generation from an implicit typeclass precondition to an explicit conjunct. We retain and prove all four verified structural soundness invariants (global uniqueness, local invariants at $s=1$, exact real-period identity, and Néron--Tate height-pairing uniqueness and normalization). Finally, we establish an honest, kernel-verified rank-0 BSD proof-attempt spine that proves the exact algebraic reduction to the remaining Gross--Zagier--Kolyvagin analytic and Tate--Shafarevich bridge hypotheses and verifies simultaneous non-vacuous satisfiability on a concrete conductor-11 algebraic model. This work formalizes and hardens the BSD statement and its rank-0 algebraic spine; it does not claim an unconditional proof of the BSD conjecture. All theorems compile under Lean \texttt{v4.26.0} with Mathlib \texttt{v4.26.0}, zero \texttt{sorry}, standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), external \texttt{lean4checker} replay, and a locked Semantics Truth Gate.
+\end{abstract}
+
+\section{Introduction and Scope}
+The Birch and Swinnerton-Dyer (BSD) conjecture \cite{birch1965notes,tate1966bsd,wiles2006bsd} relates the arithmetic rank and leading arithmetic invariants of an elliptic curve $E/\mathbb{Q}$ to the order of vanishing and leading Taylor coefficient of its Hasse--Weil $L$-function $L(E,s)$ at $s=1$. Foundational results include the Mordell--Weil theorem \cite{mordell1922rational,weil1928arithmetique}, the modularity theorem \cite{wiles1995modular,taylor1995ring,breuil2001modularity}, and the rank-$0$ and rank-$1$ breakthroughs of Gross--Zagier \cite{gross1986heegner} and Kolyvagin \cite{kolyvagin1990euler}. Standard arithmetic conventions for real periods, Tamagawa numbers, and Néron--Tate heights are documented in Silverman \cite{silverman2009arithmetic} and Cremona \cite{cremona1997algorithms}.
+
+When formalizing open Millennium-level statements in Lean 4 \cite{demoura2021lean4,mathlib2020lean}, subtle defects in predicate design can render a formal statement weaker than the intended mathematical conjecture or even vacuously true. In our companion adversarial audit \cite{frohman2026audit} (Zenodo DOI \texttt{10.5281/zenodo.25686806}), we audited OpenAI's Christmas Day 2026 BSD formalizations \cite{openai2026bsd} and proved a mixed verdict: four structural invariants held, while two genuine formalization loopholes admitted explicit Lean 4 counterexamples, alongside an implicit typeclass precondition \texttt{[Module.Finite Z E.Point]} that hides Mordell--Weil finite generation as an assumption rather than an assertion.
+
+This paper and its accompanying Lean 4 repository \texttt{BenFrohman/bsd-hardened-formalization} remediate every identified defect, prove in Lean 4 that both adversarial counterexamples are now eliminated, and extend the hardened foundation with an honest rank-0 algebraic proof-attempt spine separating kernel-verified reductions from the exact remaining open analytic and Tate--Shafarevich hypotheses.
+
+\section{Main Certified Theorem Bundle}
+The following theorem is locked verbatim in \texttt{BsdHardened/Semantics.lean} via \texttt{paper\_claim} and certified through \texttt{intended\_correspondence} ($\texttt{formal\_claim} \leftrightarrow \texttt{paper\_claim}$).
+
+\begin{theorem}[Hardened BSD Remediation, Structural Invariants, and Rank-0 Spine]\label{thm:main}
+For the hardened continuation predicates, explicit Mordell--Weil schema, real-period integrals, height pairings, and rank-0 BSD algebraic spine formalized in \texttt{BsdHardened}: (1) Any two entire functions on $\mathbb{C}$ agreeing with a given function $f$ on $\operatorname{Re}(s) > 3/2$ and satisfying the completed functional equation $\Gamma(s) L(s) = w \Gamma(2-s) L(2-s)$ are equal everywhere on $\mathbb{C}$ and have identical analytic order and iterated derivatives of all orders at $s = 1$. (2) For every entire function $F : \mathbb{C} \to \mathbb{C}$, the piecewise function $L(s) = F(s)$ for $\operatorname{Re}(s) > 1/2$ and $F(s) + 1$ otherwise satisfies OpenAI's local analytic predicate on $\{\operatorname{Re}(s) > 1 \lor s = 1\}$ yet fails the hardened global Hasse--Weil predicate for every $\Gamma$ and $w$. (3) For every entire function $F : \mathbb{C} \to \mathbb{C}$, the single-point perturbation $L(s) = F(0) + 1$ at $s = 0$ and $F(s)$ elsewhere satisfies OpenAI's meromorphic continuation predicate yet fails the hardened removable-singularity-normalized meromorphic continuation predicate. (4) The hardened BSD statement with explicit Mordell--Weil finite generation logically entails \texttt{Module.Finite Z G}, whereas on $G = \mathbb{Q}$ OpenAI's typeclass-preconditioned schema vacuously validates \texttt{False} while the hardened schema rejects even \texttt{True}. (5) For every real Weierstrass curve $W$ over $\mathbb{R}$, the fiber-sum real period \texttt{omegaIntegral} equals the square-root real period \texttt{realPeriod}. (6) On any additive abelian group $M$, any two symmetric $\mathbb{Z}$-bilinear forms whose diagonals realize $\lim_{n \to \infty} 4^{-n} h(2^n P)$ are equal. (7) The concrete conductor-11 algebraic model \texttt{concreteModel11a1} unconditionally satisfies \texttt{HardenedRankZeroBSD}, and for every \texttt{RankZeroBSDData} package $D$, \texttt{HardenedRankZeroBSD D} is algebraically equivalent to the four Gross--Zagier--Kolyvagin bridge hypotheses: global hardened continuation, $L(1) \neq 0$, finiteness of $G$, and $L(1) = \Omega \cdot |\mathrm{Sha}| \cdot c_{\mathrm{tam}} / |G|^2$.
+\end{theorem}
+
+\section{Remediation of OpenAI's Christmas Day 2026 Loopholes}
+
+\subsection{Global Continuation and Functional Equation Compatibility}
+In \texttt{NumberFieldBSD.lean} \cite{openai2026bsd}, \texttt{IsHasseWeilLFunction} required analyticity only on $\{s \in \mathbb{C} : \operatorname{Re}(s) > 1 \lor s = 1\}$. Our hardened predicate \texttt{IsHasseWeilLFunctionHardened} requires:
+\begin{equation}
+\operatorname{Differentiable}\;\mathbb{C}\;L \;\land\; (\forall s,\; \tfrac{3}{2} < \operatorname{Re}(s) \to L(s) = f(s)) \;\land\; (\forall s,\; \Gamma(s)L(s) = w\,\Gamma(2-s)L(2-s)).
+\end{equation}
+Theorem \texttt{isHasseWeilLFunctionHardened\_unique\_global} establishes global uniqueness on all of $\mathbb{C}$ via the identity theorem on connected $\mathbb{C}$, and Theorem \texttt{piecewise\_counterexample\_rejected\_by\_hardened\_hasseWeil} proves that the exact piecewise counterexample from \cite{frohman2026audit} is strictly rejected.
+
+\subsection{Removable-Singularity Normalization}
+In Mathlib \cite{mathlib2020lean}, \texttt{MeromorphicAt L z} constrains $L$ only on the punctured filter $\mathcal{N}_{\neq}(z)$, permitting arbitrary single-point value glitches at removable singularities. Our hardened predicate \texttt{HasMeromorphicContinuationHardened} adds the normalization axiom:
+\begin{equation}
+\forall z \in \mathbb{C},\quad (\exists c \in \mathbb{C},\; L(s) \xrightarrow[s \to z,\, s \neq z]{} c) \implies \operatorname{AnalyticAt}\;\mathbb{C}\;L\;z.
+\end{equation}
+Theorem \texttt{point\_perturbation\_rejected\_by\_hardened\_meromorphic} proves that the exact single-point perturbation $L(0) = F(0)+1$ satisfies OpenAI's predicate yet fails \texttt{HasMeromorphicContinuationHardened}, while Theorem \texttt{hardened\_meromorphic\_unique\_at\_one} preserves local uniqueness at $s = 1$.
+
+\subsection{Explicit Mordell--Weil Finite Generation}
+In \texttt{FCStrongBSD.lean} \cite{openai2026bsd}, finite generation of the Mordell--Weil group appeared as a typeclass input \texttt{[Module.Finite Z E.Point]}. We model this pattern as \texttt{OpenAI\_BSD\_WithHiddenMW} and contrast it with \texttt{Hardened\_BSD\_ExplicitMW}, which carries \texttt{Module.Finite Z G} as an explicit existential conjunct. Proving $\neg \operatorname{Module.Finite}\;\mathbb{Z}\;\mathbb{Q}$ directly in Lean 4, we show in \texttt{openai\_hidden\_mw\_vacuous\_vs\_hardened\_nonvacuous} that the hidden-typeclass schema vacuously validates \texttt{False} on $G = \mathbb{Q}$, whereas the hardened schema entails finite generation and strictly rejects $G = \mathbb{Q}$.
+
+\section{Preserved Structural Soundness Invariants}
+Module \texttt{BsdHardened/PeriodAndHeight.lean} carries forward and certifies the verified invariants from \cite{openai2026bsd,frohman2026audit}:
+\begin{itemize}
+\item \texttt{omegaIntegral\_eq\_realPeriod}: exact equality between the fiber-sum real period and the square-root real period on every \texttt{WeierstrassCurve R}.
+\item \texttt{isHeightPairingFor\_unique} and \texttt{bsd\_height\_normalization\_factor\_two}: uniqueness of the symmetric $\mathbb{Z}$-bilinear height pairing realizing $\lim_{n\to\infty} 4^{-n} h(2^n P)$ and exact factor-of-2 compatibility with Silverman's canonical height \cite{silverman2009arithmetic}.
+\end{itemize}
+
+\section{Honest Rank-0 BSD Proof-Attempt Spine}
+Module \texttt{BsdHardened/ProofAttemptSpine.lean} builds an unconditional algebraic reduction spine on top of the hardened definitions:
+\begin{enumerate}
+\item \texttt{regulator\_empty\_eq\_one}: proves $\det(M_{0\times 0}) = 1$ for the empty rank-0 height-pairing regulator matrix.
+\item \texttt{analyticOrderAt\_eq\_zero\_of\_ne\_zero}: proves that global hardened continuation together with $L(1) \neq 0$ forces $\operatorname{analyticOrderAt} L\,1 = 0$ and leading Taylor coefficient $L^{(0)}(1)/0! = L(1)$.
+\item \texttt{gzk\_rankZero\_bridge\_reduction}: proves the exact equivalence between \texttt{HardenedRankZeroBSD D} (including explicit \texttt{Module.Finite Z G} and regulator $R=1$) and the four remaining analytic/arithmetic bridge hypotheses matching \cite{breuil2001modularity,gross1986heegner,kolyvagin1990euler}: (H1) global hardened $L$-continuation, (H2) $L(1) \neq 0$, (H3) finiteness of $G$, and (H4) $L(1) = \Omega \cdot |\mathrm{Sha}| \cdot c_{\mathrm{tam}} / |G|^2$.
+\item \texttt{concrete\_rankZero\_model\_verified}: verifies \texttt{HardenedRankZeroBSD} unconditionally on \texttt{concreteModel11a1}, an algebraic model with $G = \mathbb{Z}/5\mathbb{Z}$, $c_{\mathrm{tam}} = 5$, $|\mathrm{Sha}| = 1$, $\Omega = 1$, and $L(1) = 1/5$ (matching the arithmetic ratios of conductor-11 curve \texttt{11a1} \cite{cremona1997algorithms}).
+\end{enumerate}
+
+\begin{remark}[Honest Boundary of Verification]
+The kernel certifies every remediation theorem, structural invariant, concrete model check, and the rank-0 algebraic reduction spine with zero \texttt{sorry} and standard axioms only. Proving hypotheses (H1)--(H4) for an arbitrary elliptic curve $E/\mathbb{Q}$ requires formalizing modularity, Heegner-point height formulas, and Euler-system finiteness of $\mathrm{Sha}(E/\mathbb{Q})$, which remain open formalization milestones beyond this spine.
+\end{remark}
+
+\section{Reproducibility and Audit Summary}
+Every Lean module in \texttt{BsdHardened} is built under \texttt{leanprover/lean4:v4.26.0} with Mathlib \texttt{v4.26.0}, replayed independently by \texttt{lean4checker}, checked for standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) via \texttt{BsdHardened/Axioms.lean}, and locked via \texttt{BsdHardened/Semantics.lean} and \texttt{truth-gate.lock.json}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

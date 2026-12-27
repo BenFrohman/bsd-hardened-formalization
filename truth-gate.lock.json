@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/BenFrohman/bsd-hardened-formalization",
+  "remediated_source": {
+    "repository": "https://github.com/openai/math",
+    "pull_request": "https://github.com/openai/math/pull/11",
+    "commit_sha": "0364b3e06d1c3b91010358658966a9ae79491f15"
+  },
+  "companion_audit": {
+    "repository": "https://github.com/BenFrohman/openai-bsd-adversarial-audit",
+    "doi": "10.5281/zenodo.25686806"
+  },
+  "paper_path": "paper/main.tex",
+  "paper_sha256": "910f8204e422dfa45693224d762b769208ee8dd631917317d64f118715b7f212",
+  "formal_claim_sha256": "9e8064b1556ca8f3d4b8e3e7657ff10734d40fc42abd69525be268388ed9c6f2",
+  "paper_claim_sha256": "a1667a5dec8fcfa8fcb427645cb37451c04efc691c5f72e351a6efe6bddfc06c",
+  "toolchain": "leanprover/lean4:v4.26.0",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "locked_by": "Benjamin Stanley Frohman",
+  "locked_on": "2026-12-27",
+  "status": "locked"
+}

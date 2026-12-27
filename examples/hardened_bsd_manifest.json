@@ -1,0 +1,50 @@
+{
+  "repository": "https://github.com/BenFrohman/bsd-hardened-formalization",
+  "companion_audit": {
+    "repository": "https://github.com/BenFrohman/openai-bsd-adversarial-audit",
+    "doi": "10.5281/zenodo.25686806"
+  },
+  "remediated_source": {
+    "repository": "https://github.com/openai/math",
+    "pull_request": "https://github.com/openai/math/pull/11",
+    "commit_sha": "0364b3e06d1c3b91010358658966a9ae79491f15"
+  },
+  "loopholes_closed": [
+    {
+      "id": "hasse-weil-global-continuation",
+      "original_predicate": "NumberFieldBSD.IsHasseWeilLFunction",
+      "hardened_predicate": "IsHasseWeilLFunctionHardened",
+      "rejection_theorem": "BsdHardened.Continuation.piecewise_counterexample_rejected_by_hardened_hasseWeil"
+    },
+    {
+      "id": "meromorphic-removable-singularity-and-explicit-mw",
+      "original_predicate": "FCStrongBSD.HasMeromorphicContinuation + [Module.Finite Z E.Point]",
+      "hardened_predicate": "HasMeromorphicContinuationHardened + Hardened_BSD_ExplicitMW",
+      "rejection_theorem": "BsdHardened.Continuation.point_perturbation_rejected_by_hardened_meromorphic",
+      "mw_separation_theorem": "BsdHardened.MordellWeil.openai_hidden_mw_vacuous_vs_hardened_nonvacuous"
+    }
+  ],
+  "rank_zero_spine": {
+    "module": "BsdHardened/ProofAttemptSpine.lean",
+    "bridge_theorem": "BsdHardened.ProofAttemptSpine.gzk_rankZero_bridge_reduction",
+    "concrete_model_theorem": "BsdHardened.ProofAttemptSpine.concrete_rankZero_model_verified"
+  },
+  "theorems": [
+    "isHasseWeilLFunctionHardened_unique_global",
+    "piecewise_counterexample_rejected_by_hardened_hasseWeil",
+    "point_perturbation_rejected_by_hardened_meromorphic",
+    "hardened_meromorphic_unique_at_one",
+    "hardened_bsd_entails_mordell_weil",
+    "not_module_finite_int_rat",
+    "openai_hidden_mw_vacuous_vs_hardened_nonvacuous",
+    "omegaIntegral_eq_realPeriod",
+    "isHeightPairingFor_unique",
+    "bsd_height_normalization_factor_two",
+    "regulator_empty_eq_one",
+    "analyticOrderAt_eq_zero_of_ne_zero",
+    "gzk_rankZero_bridge_reduction",
+    "concrete_rankZero_model_verified",
+    "intended_correspondence",
+    "paper_claim_holds"
+  ]
+}
