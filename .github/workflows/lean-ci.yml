@@ -34,7 +34,7 @@ jobs:
 
       - name: External kernel replay with lean4checker
         run: |
-          for mod in BsdHardened.ContinuationHardened BsdHardened.MordellWeilHardened BsdHardened.PeriodAndHeight BsdHardened.ProofAttemptSpine BsdHardened BsdHardened.Semantics BsdHardened.Axioms; do
+          for mod in BsdHardened.ContinuationHardened BsdHardened.MordellWeilHardened BsdHardened.PeriodAndHeight BsdHardened.ProofAttemptSpine BsdHardened.HigherRankAndParity BsdHardened BsdHardened.Semantics BsdHardened.Axioms; do
             echo "Replaying $mod with lean4checker..."
             lake exe lean4checker "$mod"
           done

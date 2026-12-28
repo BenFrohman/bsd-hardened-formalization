@@ -1,4 +1,5 @@
 import BsdHardened.Semantics
+import BsdHardened.HigherRankAndParity
 
 /-!
 # Axiom Audit
@@ -28,3 +29,29 @@ All outputs must contain only `propext`, `Classical.choice`, and `Quot.sound`.
 #print axioms BsdHardened.Semantics.intended_correspondence
 #print axioms BsdHardened.Semantics.formal_claim_holds
 #print axioms BsdHardened.Semantics.paper_claim_holds
+
+#print axioms BsdHardened.HigherRankAndParity.heightPairing_torsion_left
+#print axioms BsdHardened.HigherRankAndParity.heightPairing_torsion_right
+#print axioms BsdHardened.HigherRankAndParity.heightPairing_eq_of_torsion_sub
+#print axioms BsdHardened.HigherRankAndParity.heightGram_isSymm
+#print axioms BsdHardened.HigherRankAndParity.heightGram_smul_det
+#print axioms BsdHardened.HigherRankAndParity.heightGram_factor_two_det
+#print axioms BsdHardened.HigherRankAndParity.heightGram_change_of_basis
+#print axioms BsdHardened.HigherRankAndParity.bsd_regulator_basis_independent
+#print axioms BsdHardened.HigherRankAndParity.heightGram_posDef_of_quad_pos
+#print axioms BsdHardened.HigherRankAndParity.bsd_regulator_pos
+#print axioms BsdHardened.HigherRankAndParity.heightGram_rankOne_det
+#print axioms BsdHardened.HigherRankAndParity.rootNumber_sq_eq_one
+#print axioms BsdHardened.HigherRankAndParity.functional_eq_odd_rootNumber_vanishes
+#print axioms BsdHardened.HigherRankAndParity.functional_eq_even_rootNumber_deriv_vanishes
+#print axioms BsdHardened.HigherRankAndParity.analyticOrderAt_eq_one_of_zero_deriv_ne_zero
+#print axioms BsdHardened.HigherRankAndParity.analyticOrderAt_ge_two_of_even_rootNumber_and_zero
+#print axioms BsdHardened.HigherRankAndParity.gzk_rankOne_bridge_reduction
+#print axioms BsdHardened.HigherRankAndParity.concrete_rankOne_model_verified
+#print axioms BsdHardened.HigherRankAndParity.curve11a1_discriminant
+#print axioms BsdHardened.HigherRankAndParity.curve11a1_isElliptic
+#print axioms BsdHardened.HigherRankAndParity.curve37a1_discriminant
+#print axioms BsdHardened.HigherRankAndParity.curve37a1_isElliptic
+#print axioms BsdHardened.HigherRankAndParity.curve37a1_origin_nonsingular
+#print axioms BsdHardened.HigherRankAndParity.point37a1_ne_zero
+#print axioms BsdHardened.HigherRankAndParity.point37a1_two_nsmul_ne_zero
