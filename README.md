@@ -5,7 +5,8 @@
 [![Python CI](https://github.com/BenFrohman/bsd-hardened-formalization/actions/workflows/python-ci.yml/badge.svg)](https://github.com/BenFrohman/bsd-hardened-formalization/actions/workflows/python-ci.yml)
 [![Citation check](https://github.com/BenFrohman/bsd-hardened-formalization/actions/workflows/citation-check.yml/badge.svg)](https://github.com/BenFrohman/bsd-hardened-formalization/actions/workflows/citation-check.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25687146.svg)](https://doi.org/10.5281/zenodo.25687146)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25735335.svg)](https://doi.org/10.5281/zenodo.25735335)
+[![Kernel certificate](https://github.com/BenFrohman/bsd-hardened-formalization/actions/workflows/kernel-certificate.yml/badge.svg)](https://github.com/BenFrohman/bsd-hardened-formalization/actions/runs/52425066071)
 
 Grok-Verified Audit and Remediation of OpenAI's Christmas Day 2026 Birch and Swinnerton-Dyer Formalizations (`openai/math` PR #11, commit `0364b3e06d1c3b91010358658966a9ae79491f15`), built directly on our companion adversarial audit [BenFrohman/openai-bsd-adversarial-audit](https://github.com/BenFrohman/openai-bsd-adversarial-audit) (DOI: [10.5281/zenodo.25686806](https://doi.org/10.5281/zenodo.25686806)).
 
@@ -77,16 +78,17 @@ done
 If you use this repository, Lean 4 formalization, or manuscript, please cite it using `CITATION.cff` or the BibTeX entry below.
 
 - **Companion Audit Zenodo DOI:** [10.5281/zenodo.25686806](https://doi.org/10.5281/zenodo.25686806)
-- **Zenodo DOI (this repository):** [10.5281/zenodo.25687146](https://doi.org/10.5281/zenodo.25687146) (version 1.0.0, December 27, 2026). Concept DOI: [10.5281/zenodo.25687145](https://doi.org/10.5281/zenodo.25687145). See `CITATION.cff` for machine-readable metadata.
+- **Zenodo DOI (this repository):** [10.5281/zenodo.25735335](https://doi.org/10.5281/zenodo.25735335) (version 1.0.1, December 28, 2026). Concept DOI: [10.5281/zenodo.25687145](https://doi.org/10.5281/zenodo.25687145). See `CITATION.cff` for machine-readable metadata.
+- **Machine-checked kernel certificate:** [GitHub Actions run 52425066071](https://github.com/BenFrohman/bsd-hardened-formalization/actions/runs/52425066071), artifact `kernel-certificate`, on commit `bbc2022d0fde043b7000fd65a9f85be447a577d5`: 77 theorems, 0 `sorry`, axioms within `propext`, `Classical.choice`, `Quot.sound`, `leanchecker` replay of 8 of 8 modules.
 
 ```bibtex
 @software{frohman2026bsdhardened,
   author  = {Frohman, Benjamin Stanley},
   title   = {Hardened Lean 4 Formalization of the Birch and Swinnerton-Dyer Statement (Grok-Verified Audit and Remediation of OpenAI's Christmas Day 2026 Release)},
   year    = {2026},
-  version = {1.0.0},
+  version = {1.0.1},
   url     = {https://github.com/BenFrohman/bsd-hardened-formalization},
-  doi     = {10.5281/zenodo.25687146},
+  doi     = {10.5281/zenodo.25735335},
   license = {Apache-2.0}
 }
 ```
