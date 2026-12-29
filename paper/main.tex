@@ -2,6 +2,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{hyperref}
+\usepackage{seqsplit}
 \usepackage{booktabs}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -13,8 +14,8 @@
 \author{Benjamin Stanley Frohman\\
 \small ORCID: \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}\\
 \small Repository: \url{https://github.com/BenFrohman/bsd-hardened-formalization}\\
-\small Version 1.0.0\\ DOI: \href{https://doi.org/10.5281/zenodo.25687146}{10.5281/zenodo.25687146}}
-\date{December 27, 2026}
+\small Version 1.0.1\\ DOI: \href{https://doi.org/10.5281/zenodo.25735335}{10.5281/zenodo.25735335}}
+\date{December 28, 2026}
 
 \begin{document}
 \maketitle
@@ -78,6 +79,9 @@ The kernel certifies every remediation theorem, structural invariant, concrete m
 
 \section{Reproducibility and Audit Summary}
 Every Lean module in \texttt{BsdHardened} is built under \texttt{leanprover/lean4:v4.26.0} with Mathlib \texttt{v4.26.0}, replayed independently by \texttt{lean4checker}, checked for standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) via \texttt{BsdHardened/Axioms.lean}, and locked via \texttt{BsdHardened/Semantics.lean} and \texttt{truth-gate.lock.json}.
+
+\paragraph{Machine-checked certificate.}
+The Lean~4 development in this repository is certified by a machine-written GitHub Actions kernel certificate produced on commit \texttt{\seqsplit{bbc2022d0fde043b7000fd65a9f85be447a577d5}}: run \href{https://github.com/BenFrohman/bsd-hardened-formalization/actions/runs/52425066071}{52425066071}, artifact \texttt{kernel-certificate}. The certificate records 77 theorems, 0 \texttt{sorry}, dependence only on the axiom set $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ (or on no axioms), and \texttt{leanchecker} replay of 8 of 8 modules with 0 failures. The follow-up commit that adds this paragraph and the version 1.0.1 citation metadata changes only the paper, the citation metadata, and the paper-hash pins of the Truth Gate lock; it changes no Lean theorem or proof.
 
 \bibliographystyle{plain}
 \bibliography{references}
