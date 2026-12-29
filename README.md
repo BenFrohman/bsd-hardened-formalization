@@ -36,9 +36,10 @@ BsdHardened/
   ContinuationHardened.lean   # Hardened Hasse-Weil & meromorphic predicates + counterexample rejections
   MordellWeilHardened.lean    # Explicit Mordell-Weil finite generation & Q vacuity separation
   PeriodAndHeight.lean        # Real-period equality & Neron-Tate height uniqueness/normalization
+  HigherRankAndParity.lean    # Higher-rank height pairing, root numbers and rank-1 reduction
   ProofAttemptSpine.lean      # Rank-0 BSD algebraic reduction spine & concrete 11a1 model verification
   Semantics.lean              # Locked Truth Gate correspondence (formal_claim <-> paper_claim)
-  Axioms.lean                 # #print axioms audit across all 21 public theorems
+  Axioms.lean                 # #print axioms audit across all 46 public theorems
 BsdHardened.lean              # Root bundle aggregator
 paper/
   main.tex                    # Manuscript source
@@ -65,10 +66,10 @@ Toolchain: `leanprover/lean4:v4.26.0` with Mathlib `v4.26.0` and `lean4checker v
 lake exe cache get && bash scripts/verify-lock.sh
 ```
 
-External kernel replay across all 7 modules:
+External kernel replay across all 8 modules:
 
 ```bash
-for mod in BsdHardened.ContinuationHardened BsdHardened.MordellWeilHardened BsdHardened.PeriodAndHeight BsdHardened.ProofAttemptSpine BsdHardened BsdHardened.Semantics BsdHardened.Axioms; do
+for mod in BsdHardened.ContinuationHardened BsdHardened.MordellWeilHardened BsdHardened.PeriodAndHeight BsdHardened.ProofAttemptSpine BsdHardened.HigherRankAndParity BsdHardened BsdHardened.Semantics BsdHardened.Axioms; do
   lake exe lean4checker "$mod"
 done
 ```
