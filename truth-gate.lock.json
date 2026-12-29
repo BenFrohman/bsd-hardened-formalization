@@ -11,7 +11,7 @@
     "doi": "10.5281/zenodo.25686806"
   },
   "paper_path": "paper/main.tex",
-  "paper_sha256": "7835ba0a000b584bf6f11d4c412688423745352fe623d9af326fd4c4b6ac4a0e",
+  "paper_sha256": "e7e1e280de63aa6785bcb1652a2f70d338c65737d878ff1233194f8d334bb7f0",
   "formal_claim_sha256": "9e8064b1556ca8f3d4b8e3e7657ff10734d40fc42abd69525be268388ed9c6f2",
   "paper_claim_sha256": "a1667a5dec8fcfa8fcb427645cb37451c04efc691c5f72e351a6efe6bddfc06c",
   "toolchain": "leanprover/lean4:v4.26.0",
